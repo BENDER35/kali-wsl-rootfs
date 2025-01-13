@@ -161,6 +161,7 @@ create_rootfs() {
     cmd_args="--foreign"
   fi
   ret=0
+
   ## Install all packages of priority required and important, including apt. Skipping: --variant=minbase
   vrun /usr/sbin/debootstrap \
       ${cmd_args} \
@@ -264,6 +265,29 @@ ff02::1   ip6-allnodes
 ff02::2   ip6-allrouters
 EOF
   vrun truncate -s 0 "${rootfsDir}"/etc/resolv.conf
+
+  #####  New Content - WIP
+  ## Add wsl.conf and enable systemd
+  cp extra-files/wsl.conf "${rootfsDir}"/etc/wsl.conf
+  chown root:root "${rootfsDir}"/etc/wsl.conf
+  chmod 644 "${rootfsDir}"/etc/wsl.conf
+
+  ## Add kali.ico for wsl-distribution to reference
+  cp extra-files/kali-wsl.ico "${rootfsDir}"/usr/local/share/kali-wsl.ico
+  chown root:root "${rootfsDir}"/usr/local/share/kali-wsl.ico
+
+  ## Add wsl-distribution and set out of box experience command, default uid, and a default name
+  cp extra-files/wsl-distribution.conf "${rootfsDir}"/etc/wsl-distribution.conf
+  chown root:root "${rootfsDir}"/etc/wsl-distribution.conf
+  chmod 644 "${rootfsDir}"/etc/wsl-distribution.conf
+
+  ## Create out of box experience script, enable new user creation and create text file in usr/local/share
+  cp extra-files/wsl-oobe "${rootfsDir}"/usr/local/bin/wsl-oobe
+
+  ## Make script executable
+  rootfs_chroot chmod +x /usr/local/bin/wsl-oobe
+
+  ##### End New Content
 
   ## Clean - APT packages
   rootfs_chroot env DEBIAN_FRONTEND=noninteractive apt-get --quiet --yes clean
