@@ -48,8 +48,8 @@ else
   b() { echo -n "$@"; }
 fi
 vrun() { echo -n "[$( date -u +'%H:%M:%S' )] ${VARIANT}:~${PROMPT} "; b "$@"; echo; $@; }
-warn() { echo "WARNING: " "$@" 1>&2; }
-fail() { echo "ERROR: "   "$@" 1>&2; exit 1; }
+warn() { echo "WARNING: $@" 1>&2; }
+fail() { echo "ERROR: $@" 1>&2; exit 1; }
 
 kali_message() {
   local line=
@@ -117,6 +117,9 @@ ask_confirmation() {
 
 ## check_os
 check_os() {
+  [ -e "/usr/share/debootstrap/}" ] \
+    || fail "Can't find debootstrap"
+
   [ -e "/usr/share/debootstrap/scripts/${BRANCH}" ] \
     || fail "debootstrap has no script for: ${BRANCH}. Need to use a newer debootstrap"
 
@@ -270,29 +273,27 @@ ff02::2   ip6-allrouters
 EOF
   vrun truncate -s 0 "${rootfsDir}"/etc/resolv.conf
 
-  #####  New Content - WIP
   ## Add wsl.conf and enable systemd
-  cp extra-files/wsl.conf "${rootfsDir}"/etc/wsl.conf
+  vrun cp -v extra-files/wsl.conf "${rootfsDir}"/etc/wsl.conf
   chown root:root "${rootfsDir}"/etc/wsl.conf
-  chmod 644 "${rootfsDir}"/etc/wsl.conf
-
-  ## Add kali.ico for wsl-distribution to reference
-  mkdir "${rootfsDir}"/usr/lib/wsl
-  cp extra-files/kali-wsl.ico "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
-  chown root:root "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chmod 0644      "${rootfsDir}"/etc/wsl.conf
 
   ## Add wsl-distribution and set out of box experience command, default uid, and a default name
-  cp extra-files/wsl-distribution.conf "${rootfsDir}"/etc/wsl-distribution.conf
+  vrun cp -v extra-files/wsl-distribution.conf "${rootfsDir}"/etc/wsl-distribution.conf
   chown root:root "${rootfsDir}"/etc/wsl-distribution.conf
-  chmod 644 "${rootfsDir}"/etc/wsl-distribution.conf
+  chmod 0644      "${rootfsDir}"/etc/wsl-distribution.conf
+
+  ## Add kali.ico for wsl-distribution to reference
+  mkdir -pv "${rootfsDir}"/usr/lib/wsl/
+  vrun cp -v extra-files/kali-wsl.ico "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chown root:root "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chmod 0644      "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
 
   ## Create out of box experience script, enable new user creation and create text file in usr/local/share
-  cp extra-files/wsl-oobe "${rootfsDir}"/usr/lib/wsl/wsl-oobe
+  vrun cp -v extra-files/wsl-oobe "${rootfsDir}"/usr/lib/wsl/wsl-oobe
 
   ## Make script executable
-  rootfs_chroot chmod +x /usr/lib/wsl/wsl-oobe
-
-  ##### End New Content
+  rootfs_chroot chmod 0755 /usr/lib/wsl/wsl-oobe
 
   ## Clean - APT packages
   rootfs_chroot env DEBIAN_FRONTEND=noninteractive apt-get --quiet --yes clean
@@ -313,12 +314,12 @@ EOF
   ## Clean - Systemd
   rootfs_chroot env DEBIAN_FRONTEND=noninteractive systemctl mask systemd-resolved.service systemd-networkd.service NetworkManager.service systemd-tmpfiles-setup.service systemd-tmpfiles-clean.service systemd-tmpfiles-clean.timer systemd-tmpfiles-setup-dev-early.service systemd-tmpfiles-setup-dev.service tmp.mount
 
-#  umount "${rootfsDir}"/dev/pts
-#  sleep 10
-#  umount "${rootfsDir}"/dev
-#  sleep 10
-#  umount "${rootfsDir}"/proc
-#  sleep 10
+  #umount "${rootfsDir}"/dev/pts
+  #sleep 10
+  #umount "${rootfsDir}"/dev
+  #sleep 10
+  #umount "${rootfsDir}"/proc
+  #sleep 10
 
   vrun pushd "${rootfsDir}/"
   ## Skipping tar -v: too noisy
