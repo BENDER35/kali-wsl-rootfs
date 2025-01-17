@@ -6,22 +6,21 @@ DEFAULT_GROUPS='adm,cdrom,sudo,dip,plugdev'
 DEFAULT_UID='1000'
 
 echo 'Waiting for systemd to start...'
-timeout 25 bash -c 'while ! systemctl is-system-running | grep -E "running|degraded" ; do sleep 1; done'  || echo "warning: timed out waiting for systemd to start"
+timeout 25 bash -c 'while ! systemctl is-system-running | grep -E "running|degraded"; do sleep 1; done' || echo "Warning: timed out waiting for systemd to start"
 
 echo 'Please create a default Kali WSL user. The username does not need to match your Windows username.'
 echo 'For more information visit: https://aka.ms/wslusers'
 
 while true; do
-
-  # Prompt from the username
+  ## Prompt from the username
   read -p 'Enter new UNIX username: ' username
   
-  # Create the user
-  if /usr/sbin/adduser --uid "$DEFAULT_UID" --quiet --gecos '' "$username"; then
-    if /usr/sbin/usermod "$username" -aG "$DEFAULT_GROUPS"; then
+  ## Create the user
+  if /usr/sbin/adduser --uid "${DEFAULT_UID}" --quiet --gecos '' "${username}"; then
+    if /usr/sbin/usermod "${username}" -aG "${DEFAULT_GROUPS}"; then
       break
     else
-     /usr/bin/deluser "$username"
+     /usr/bin/deluser "${username}"
     fi
   fi
 done

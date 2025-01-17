@@ -48,8 +48,8 @@ else
   b() { echo -n "$@"; }
 fi
 vrun() { echo -n "[$( date -u +'%H:%M:%S' )] ${VARIANT}:~${PROMPT} "; b "$@"; echo; $@; }
-warn() { echo "WARNING: " "$@" 1>&2; }
-fail() { echo "ERROR: "   "$@" 1>&2; exit 1; }
+warn() { echo "WARNING: $@" 1>&2; }
+fail() { echo "ERROR: $@" 1>&2; exit 1; }
 
 kali_message() {
   local line=
@@ -311,12 +311,12 @@ EOF
   ## Clean - Systemd
   rootfs_chroot env DEBIAN_FRONTEND=noninteractive systemctl mask systemd-resolved.service systemd-networkd.service NetworkManager.service systemd-tmpfiles-setup.service systemd-tmpfiles-clean.service systemd-tmpfiles-clean.timer systemd-tmpfiles-setup-dev-early.service systemd-tmpfiles-setup-dev.service tmp.mount
 
-#  umount "${rootfsDir}"/dev/pts
-#  sleep 10
-#  umount "${rootfsDir}"/dev
-#  sleep 10
-#  umount "${rootfsDir}"/proc
-#  sleep 10
+  #umount "${rootfsDir}"/dev/pts
+  #sleep 10
+  #umount "${rootfsDir}"/dev
+  #sleep 10
+  #umount "${rootfsDir}"/proc
+  #sleep 10
 
   vrun pushd "${rootfsDir}/"
   ## Skipping tar -v: too noisy
