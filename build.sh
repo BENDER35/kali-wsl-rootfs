@@ -173,6 +173,10 @@ create_rootfs() {
       "${MIRROR}" \
     || debootstrap_log "$?"
 
+#  mount -t proc proc "${rootfsDir}"/proc
+#  mount -o bind /dev/ "${rootfsDir}"/dev
+#  mount -o bind /dev/pts "${rootfsDir}"/dev/pts
+
   if (
        ([ "$( uname -m )" != "aarch64" ] && [ "${ARCH}" == "arm64" ]) ||
        ([ "$( uname -m )" != "x86_64"  ] && [ "${ARCH}" == "amd64" ])
@@ -273,8 +277,9 @@ EOF
   chmod 644 "${rootfsDir}"/etc/wsl.conf
 
   ## Add kali.ico for wsl-distribution to reference
-  cp extra-files/kali-wsl.ico "${rootfsDir}"/usr/local/share/kali-wsl.ico
-  chown root:root "${rootfsDir}"/usr/local/share/kali-wsl.ico
+  mkdir "${rootfsDir}"/usr/lib/wsl
+  cp extra-files/kali-wsl.ico "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chown root:root "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
 
   ## Add wsl-distribution and set out of box experience command, default uid, and a default name
   cp extra-files/wsl-distribution.conf "${rootfsDir}"/etc/wsl-distribution.conf
@@ -282,10 +287,10 @@ EOF
   chmod 644 "${rootfsDir}"/etc/wsl-distribution.conf
 
   ## Create out of box experience script, enable new user creation and create text file in usr/local/share
-  cp extra-files/wsl-oobe "${rootfsDir}"/usr/local/bin/wsl-oobe
+  cp extra-files/wsl-oobe "${rootfsDir}"/usr/lib/wsl/wsl-oobe
 
   ## Make script executable
-  rootfs_chroot chmod +x /usr/local/bin/wsl-oobe
+  rootfs_chroot chmod +x /usr/lib/wsl/wsl-oobe
 
   ##### End New Content
 
@@ -304,6 +309,16 @@ EOF
      vrun rm -vf "${rootfsDir}"/usr/bin/qemu*
   ## Clean - Misc
   vrun rm -vf "${rootfsDir}"/var/cache/ldconfig/aux-cache
+
+  ## Clean - Systemd
+  rootfs_chroot env DEBIAN_FRONTEND=noninteractive systemctl mask systemd-resolved.service systemd-networkd.service NetworkManager.service systemd-tmpfiles-setup.service systemd-tmpfiles-clean.service systemd-tmpfiles-clean.timer systemd-tmpfiles-setup-dev-early.service systemd-tmpfiles-setup-dev.service tmp.mount
+
+#  umount "${rootfsDir}"/dev/pts
+#  sleep 10
+#  umount "${rootfsDir}"/dev
+#  sleep 10
+#  umount "${rootfsDir}"/proc
+#  sleep 10
 
   vrun pushd "${rootfsDir}/"
   ## Skipping tar -v: too noisy
