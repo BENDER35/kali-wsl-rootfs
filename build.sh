@@ -270,29 +270,27 @@ ff02::2   ip6-allrouters
 EOF
   vrun truncate -s 0 "${rootfsDir}"/etc/resolv.conf
 
-  #####  New Content - WIP
   ## Add wsl.conf and enable systemd
-  cp extra-files/wsl.conf "${rootfsDir}"/etc/wsl.conf
+  vrun cp -v extra-files/wsl.conf "${rootfsDir}"/etc/wsl.conf
   chown root:root "${rootfsDir}"/etc/wsl.conf
-  chmod 644 "${rootfsDir}"/etc/wsl.conf
-
-  ## Add kali.ico for wsl-distribution to reference
-  mkdir "${rootfsDir}"/usr/lib/wsl
-  cp extra-files/kali-wsl.ico "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
-  chown root:root "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chmod 0644      "${rootfsDir}"/etc/wsl.conf
 
   ## Add wsl-distribution and set out of box experience command, default uid, and a default name
-  cp extra-files/wsl-distribution.conf "${rootfsDir}"/etc/wsl-distribution.conf
+  vrun cp -v extra-files/wsl-distribution.conf "${rootfsDir}"/etc/wsl-distribution.conf
   chown root:root "${rootfsDir}"/etc/wsl-distribution.conf
-  chmod 644 "${rootfsDir}"/etc/wsl-distribution.conf
+  chmod 0644      "${rootfsDir}"/etc/wsl-distribution.conf
+
+  ## Add kali.ico for wsl-distribution to reference
+  mkdir -pv "${rootfsDir}"/usr/lib/wsl/
+  vrun cp -v extra-files/kali-wsl.ico "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chown root:root "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
+  chmod 0644      "${rootfsDir}"/usr/lib/wsl/kali-wsl.ico
 
   ## Create out of box experience script, enable new user creation and create text file in usr/local/share
-  cp extra-files/wsl-oobe "${rootfsDir}"/usr/lib/wsl/wsl-oobe
+  vrun cp -v extra-files/wsl-oobe "${rootfsDir}"/usr/lib/wsl/wsl-oobe
 
   ## Make script executable
-  rootfs_chroot chmod +x /usr/lib/wsl/wsl-oobe
-
-  ##### End New Content
+  rootfs_chroot chmod 0755 /usr/lib/wsl/wsl-oobe
 
   ## Clean - APT packages
   rootfs_chroot env DEBIAN_FRONTEND=noninteractive apt-get --quiet --yes clean
