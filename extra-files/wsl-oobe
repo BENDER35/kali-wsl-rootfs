@@ -6,8 +6,7 @@ DEFAULT_GROUPS='adm,cdrom,sudo,dip,plugdev'
 DEFAULT_UID='1000'
 
 echo 'Waiting for systemd to start...'
-sleep 25
-echo 'Done'
+timeout 25 bash -c 'while ! systemctl is-system-running | grep -E "running|degraded" ; do sleep 1; done'  || echo "warning: timed out waiting for systemd to start"
 
 echo 'Please create a default Kali WSL user. The username does not need to match your Windows username.'
 echo 'For more information visit: https://aka.ms/wslusers'
