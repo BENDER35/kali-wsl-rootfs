@@ -117,7 +117,7 @@ ask_confirmation() {
 
 ## check_os
 check_os() {
-  [ -e "/usr/share/debootstrap/}" ] \
+  [ -e "/usr/share/debootstrap/" ] \
     || fail "Can't find debootstrap"
 
   [ -e "/usr/share/debootstrap/scripts/${BRANCH}" ] \
