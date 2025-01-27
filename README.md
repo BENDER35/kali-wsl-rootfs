@@ -1,14 +1,11 @@
-# Kali WSL rootfs builder
-
+# Kali WSL rootfs Builder
 This is the build script to create the Kali Linux [WSL](https://www.kali.org/docs/wsl/) rootfs, which is found in the [Kali Linux Windows App](https://www.microsoft.com/store/apps/9PKR34TNCV07).
 
 Currently there are two build methods are possible:
-
 - `build.sh` - build straight from your machine
 - `build-in-container.sh` - build from within a container (Docker or Podman)
 
 ## Prerequisites
-
 Make sure that the git repository is cloned locally:
 
 ```console
@@ -17,9 +14,8 @@ $ git clone https://gitlab.com/kalilinux/build-scripts/kali-wsl-rootfs.git
 $ cd kali-wsl-rootfs/
 ```
 
-### Build from the host
-
-If building straight from your machine, using `build.sh`, you will need to install `debootstrap` and `qemu`.
+### Build From the Host
+If you're building straight from your machine, using `build.sh`, you will need to install `debootstrap` and `qemu` installed on your host.
 Depending on your environment, if you are not using Kali as the base OS, you will have a few extra steps to complete in order to trust our packages.
 
 Install the required packages for `build.sh`:
@@ -37,7 +33,6 @@ _`qemu-system-arm` is only required if you are doing ARM64._
 Then use the script `build.sh` to build the WSL rootfs direct on your machine.
 
 #### Non-Kali Debian-Based Environment
-
 We recommend that you download & install the Kali archive keyring.
 
 _Note: Replace `20YY.X` with the values shown in [kali-archive-keyring](https://http.kali.org/pool/main/k/kali-archive-keyring/)._
@@ -49,8 +44,7 @@ $ sudo dpkg -i kali-archive-keyring_20YY.X_all.deb
 
 Afterwards, you should now be able to continue as if you were using Kali as the base OS.
 
-### Build from within a container
-
+### Build From Within a Container
 If you prefer to build from within a container, you will need to install and configure either `docker` or `podman` on your machine.
 Then use the script `build-in-container.sh` to build an rootfs.
 
@@ -65,11 +59,11 @@ If you have both `docker` and `podman` installed, `build-in-container.sh` will d
 $ CONTAINER=docker ./build-in-container.sh <parameters>
 ```
 
+## Building a rootfs
 Use either `build.sh` or `build-in-container.sh`, at your preference.
 From this point we will use `build.sh` for brevity.
 
 ### Examples
-
 The best starting point, as always, is the usage message:
 
 ```console
@@ -139,8 +133,7 @@ Either use the option several times (eg. `-P pkg1 -P pkg2 ...`), or give a comma
 $ sudo ./build.sh -P metasploit-framework,nmap
 ```
 
-### Caching proxy configuration
-
+### Caching Proxy Configuration
 When building OS images, it is useful to have a caching mechanism in place, to avoid having to download all the packages from the Internet, again and again.
 To this effect, the build script attempts to detect known caching proxies that would be running on the local host, such as `apt-cacher-ng`, `approx` and `squid-deb-proxy`. Alternatively, you can setup a [local mirror](https://www.kali.org/docs/community/setting-up-a-kali-linux-mirror/).
 
@@ -148,10 +141,8 @@ To override this detection, you can export the environment variable `http_proxy`
 For example, if you want to use a proxy that is running on your machine on the port 9876, use: `export http_proxy=127.0.0.1:9876`.
 If you want to make sure that no proxy is used: `export http_proxy= ./build.sh`.
 
-## Known limitations
-
+## Known Limitations
 There are a few known limitations of using this build-scripts.
-
 - Unable to cross-build using Podman using macOS as the host
   - Need to use either Linux host or switch to Docker
 - Podman cannot be ran as rootless
