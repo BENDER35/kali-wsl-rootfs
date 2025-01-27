@@ -7,6 +7,12 @@ Currently there are two build methods are possible:
 - `build.sh` - build straight from your machine
 - `build-in-container.sh` - build from within a container (Docker or Podman)
 
+### Note
+
+In December of 2024 Micorsoft introduced a new method of distribution and installation for WSL. For information on building for this new distribution method, please view the following link [Build Custom Distro](https://learn.microsoft.com/en-gb/windows/wsl/build-custom-distro)
+
+This repo has already been updated to be able to be used with this new distribution method, however renaming the output file to use the `.wsl` extension is necessary to utilize the double-click install.
+
 ## Prerequisites
 
 Make sure that the git repository is cloned locally:
