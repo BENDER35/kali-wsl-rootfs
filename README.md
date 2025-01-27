@@ -59,7 +59,11 @@ Then use the script `build-in-container.sh` to build an rootfs.
 `docker` requires the user to be added to the Docker group, or using the root account (e.g. `$ sudo ./build-in-container.sh`).
 `podman` has been tested with rootful, however rootless is not supported at this time.
 
-## Building an rootfs
+If you have both `docker` and `podman` installed, `build-in-container.sh` will default to using `podman`. To change this, append `CONTAINER=docker` to your `./build-in-container.sh` command. i.e.:
+
+```
+$ CONTAINER=docker ./build-in-container.sh <parameters>
+```
 
 Use either `build.sh` or `build-in-container.sh`, at your preference.
 From this point we will use `build.sh` for brevity.
