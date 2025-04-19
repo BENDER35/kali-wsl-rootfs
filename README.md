@@ -1,4 +1,5 @@
 # Kali WSL rootfs Builder
+
 This is the build script to create the Kali Linux [WSL](https://www.kali.org/docs/wsl/) rootfs, which is found in the [Kali Linux Windows App](https://www.microsoft.com/store/apps/9PKR34TNCV07).
 
 Currently there are two build methods are possible:
@@ -7,11 +8,12 @@ Currently there are two build methods are possible:
 
 ### Note
 
-In December of 2024 Micorsoft introduced a new method of distribution and installation for WSL. For information on building for this new distribution method, please view the following link [Build Custom Distro](https://learn.microsoft.com/en-gb/windows/wsl/build-custom-distro)
+In [November of 2024](https://devblogs.microsoft.com/commandline/whats-new-in-the-windows-subsystem-for-linux-in-november-2024/) Microsoft introduced a new method of distribution and installation for WSL. For information on building for this new distribution method, please view the following link [Build Custom Distro](https://learn.microsoft.com/en-gb/windows/wsl/build-custom-distro). <!-- Kali being added! - https://web.archive.org/web/20250128210332/https://github.com/microsoft/WSL/pull/12472. -->
 
 This repo has already been updated to be able to be used with this new distribution method, however renaming the output file to use the `.wsl` extension is necessary to utilize the double-click install.
 
 ## Prerequisites
+
 Make sure that the git repository is cloned locally:
 
 ```console
@@ -21,6 +23,7 @@ $ cd kali-wsl-rootfs/
 ```
 
 ### Build From the Host
+
 If you're building straight from your machine, using `build.sh`, you will need to install `debootstrap` and `qemu` installed on your host.
 Depending on your environment, if you are not using Kali as the base OS, you will have a few extra steps to complete in order to trust our packages.
 
@@ -39,6 +42,7 @@ _`qemu-system-arm` is only required if you are doing ARM64._
 Then use the script `build.sh` to build the WSL rootfs direct on your machine.
 
 #### Non-Kali Debian-Based Environment
+
 We recommend that you download & install the Kali archive keyring.
 
 _Note: Replace `20YY.X` with the values shown in [kali-archive-keyring](https://http.kali.org/pool/main/k/kali-archive-keyring/)._
@@ -51,6 +55,7 @@ $ sudo dpkg -i kali-archive-keyring_20YY.X_all.deb
 Afterwards, you should now be able to continue as if you were using Kali as the base OS.
 
 ### Build From Within a Container
+
 If you prefer to build from within a container, you will need to install and configure either `docker` or `podman` on your machine.
 Then use the script `build-in-container.sh` to build an rootfs.
 
@@ -66,10 +71,12 @@ $ CONTAINER=docker ./build-in-container.sh <parameters>
 ```
 
 ## Building a rootfs
+
 Use either `build.sh` or `build-in-container.sh`, at your preference.
 From this point we will use `build.sh` for brevity.
 
 ### Examples
+
 The best starting point, as always, is the usage message:
 
 ```console
@@ -123,7 +130,6 @@ _NOTE: After building, you will need to rDesktop in (`localhost:3390`)_
 Out of the box, there is not the "standard" Kali Linux tools/packages as you may find with other platforms.
 If you wish to build this, you can install `kali-linux-default`:
 
-
 ```console
 $ sudo ./build.sh -T default
 ```
@@ -140,6 +146,7 @@ $ sudo ./build.sh -P metasploit-framework,nmap
 ```
 
 ### Caching Proxy Configuration
+
 When building OS images, it is useful to have a caching mechanism in place, to avoid having to download all the packages from the Internet, again and again.
 To this effect, the build script attempts to detect known caching proxies that would be running on the local host, such as `apt-cacher-ng`, `approx` and `squid-deb-proxy`. Alternatively, you can setup a [local mirror](https://www.kali.org/docs/community/setting-up-a-kali-linux-mirror/).
 
@@ -148,6 +155,7 @@ For example, if you want to use a proxy that is running on your machine on the p
 If you want to make sure that no proxy is used: `export http_proxy= ./build.sh`.
 
 ## Known Limitations
+
 There are a few known limitations of using this build-scripts.
 - Unable to cross-build using Podman using macOS as the host
   - Need to use either Linux host or switch to Docker
