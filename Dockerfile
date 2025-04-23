@@ -13,6 +13,7 @@ RUN \
         | head -n 1 \
         | awk '{print $2}' ) && \
   wget -nv "https://http.kali.org/kali/${KEYRING_PKG_URL}" && \
+  sha256sum kali-archive-keyring_*_all.deb && \
   dpkg -i kali-archive-keyring_*_all.deb && \
   rm -v kali-archive-keyring_*_all.deb && \
   apt-get --quiet --yes purge wget ca-certificates && \
