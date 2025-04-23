@@ -7,7 +7,7 @@ RUN \
   env DEBIAN_FRONTEND=noninteractive apt-get --quiet --yes install --no-install-recommends \
     wget ca-certificates && \
   KEYRING_PKG_URL=$( wget -nv -O - \
-      https://http.kali.org/kali/dists/kali-rolling/main/binary-amd64/Packages.gz \
+      https://kali.download/kali/dists/kali-rolling/main/binary-amd64/Packages.gz \
         | gzip -dc \
         | grep "^Filename: .*/kali-archive-keyring_.*_all.deb" \
         | head -n 1 \
