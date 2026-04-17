@@ -257,7 +257,7 @@ EOF
   ## Using pipes with vrun doesn't work too well
   #echo "deb ${DEFAULT_MIRROR} ${BRANCH} main contrib non-free non-free-firmware" > "${rootfsDir}"/etc/apt/sources.list
   cat << EOF > "${rootfsDir}"/etc/apt/sources.list
-# See: https://www.kali.org/docs/general-use/kali-linux-sources-list-repositories/
+# See: https://www.kali.org/docs/general-use/kali-apt-sources/
 deb ${DEFAULT_MIRROR} ${BRANCH} main contrib non-free non-free-firmware
 
 # Additional line for source packages
