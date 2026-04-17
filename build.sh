@@ -23,7 +23,7 @@ SUPPORTED_TOOLSETS="default everything headless large none"
 DEFAULT_ARCH=amd64
 DEFAULT_BRANCH=kali-rolling
 DEFAULT_DESKTOP=none
-DEFAULT_MIRROR=http://http.kali.org/kali
+DEFAULT_MIRROR=http://http.kali.org/kali/
 DEFAULT_TOOLSET=none
 
 ARCH=
@@ -255,15 +255,18 @@ EOF
   fi
 
   ## Using pipes with vrun doesn't work too well
-  #echo "deb ${DEFAULT_MIRROR} ${BRANCH} main contrib non-free non-free-firmware" > "${rootfsDir}"/etc/apt/sources.list
-  cat << EOF > "${rootfsDir}"/etc/apt/sources.list
+  rm -f "${rootfsDir}"/etc/apt/sources.list.d/* "${rootfsDir}"/etc/apt/sources.list
+  cat << EOF > "${rootfsDir}"/etc/apt/sources.list.d/kali.sources
 # See: https://www.kali.org/docs/general-use/kali-apt-sources/
-deb ${DEFAULT_MIRROR} ${BRANCH} main contrib non-free non-free-firmware
-
-# Additional line for source packages
-#deb-src ${DEFAULT_MIRROR} ${BRANCH} main contrib non-free non-free-firmware
+Types: deb
+URIs: ${DEFAULT_MIRROR}
+Suites: ${BRANCH}
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/kali-archive-keyring.gpg
 EOF
+
   echo "kali" > "${rootfsDir}"/etc/hostname
+
   #echo "127.0.0.1 localhost" > "${rootfsDir}"/etc/hosts
   cat << EOF > "${rootfsDir}"/etc/hosts
 127.0.0.1 localhost
