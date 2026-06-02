@@ -34,10 +34,8 @@ Install the required packages for `build.sh`:
 -->
 
 ```console
-$ sudo apt install -y debootstrap qemu-user-static qemu-system-arm
+$ sudo apt install -y debootstrap qemu-user qemu-user-binfmt
 ```
-
-_`qemu-system-arm` is only required if you are doing ARM64._
 
 Then use the script `build.sh` to build the WSL rootfs direct on your machine.
 

@@ -144,6 +144,19 @@ debootstrap_log() {
   fi
 }
 
+find_qemu_static() {
+  local arch="$1"
+  ## Debian <= 12
+  if [ -e "/usr/bin/qemu-${arch}-static" ]; then
+    echo "/usr/bin/qemu-${arch}-static"
+  ## Debian >= 13
+  elif [ -e "/usr/bin/qemu-${arch}" ]; then
+    echo "/usr/bin/qemu-${arch}"
+  else
+    return 1
+  fi
+}
+
 ## create_rootfs
 create_rootfs() {
   export LC_ALL=C
@@ -185,9 +198,11 @@ create_rootfs() {
        ([ "$( uname -m )" != "x86_64"  ] && [ "${ARCH}" == "amd64" ])
      ); then
     if [ "$( uname -m )" != "aarch64" ] && [ "${ARCH}" == "arm64" ]; then
-      vrun cp -v /usr/bin/qemu-aarch64-static "${rootfsDir}"/usr/bin
+      qemu=$( find_qemu_static aarch64 ) || fail "Can't find qemu-aarch64 ($( uname -m ) / ${ARCH})"
+      vrun cp -v "${qemu}" "${rootfsDir}"/usr/bin
     elif [ "$( uname -m )" != "x86_64" ] && [ "${ARCH}" == "amd64" ]; then
-      vrun cp -v /usr/bin/qemu-x86_64-static "${rootfsDir}"/usr/bin
+      qemu=$( find_qemu_static x86_64 ) || fail "Can't find qemu-x86_64 ($( uname -m ) / ${ARCH})"
+      vrun cp -v "${qemu}" "${rootfsDir}"/usr/bin
     else
       fail "Unsure of cross-build architecture: $( uname -m ) / ${ARCH}"
     fi

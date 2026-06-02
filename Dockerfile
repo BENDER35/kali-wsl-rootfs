@@ -21,7 +21,7 @@ RUN \
   ## Install packages
   ##   REF: ./README.md
     env DEBIAN_FRONTEND=noninteractive apt-get --quiet --yes install --no-install-recommends \
-      debootstrap qemu-user-static qemu-system-arm && \
+      debootstrap qemu-user qemu-user-binfmt && \
   ## Clean up
     apt-get --quiet --yes --purge autoremove && \
     apt-get --quiet --yes clean
