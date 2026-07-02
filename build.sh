@@ -189,9 +189,9 @@ create_rootfs() {
       "${MIRROR}" \
     || debootstrap_log "$?"
 
-#  mount -t proc proc "${rootfsDir}"/proc
-#  mount -o bind /dev/ "${rootfsDir}"/dev
-#  mount -o bind /dev/pts "${rootfsDir}"/dev/pts
+  mount -t proc proc "${rootfsDir}"/proc
+  mount -o bind /dev/ "${rootfsDir}"/dev
+  mount -o bind /dev/pts "${rootfsDir}"/dev/pts
 
   if (
        ([ "$( uname -m )" != "aarch64" ] && [ "${ARCH}" == "arm64" ]) ||
@@ -332,12 +332,9 @@ EOF
   ## Clean - Systemd
   rootfs_chroot env DEBIAN_FRONTEND=noninteractive systemctl mask systemd-resolved.service systemd-networkd.service NetworkManager.service systemd-tmpfiles-setup.service systemd-tmpfiles-clean.service systemd-tmpfiles-clean.timer systemd-tmpfiles-setup-dev-early.service systemd-tmpfiles-setup-dev.service tmp.mount
 
-  #umount "${rootfsDir}"/dev/pts
-  #sleep 10
-  #umount "${rootfsDir}"/dev
-  #sleep 10
-  #umount "${rootfsDir}"/proc
-  #sleep 10
+  umount "${rootfsDir}"/dev/pts
+  umount "${rootfsDir}"/dev
+  umount "${rootfsDir}"/proc
 
   vrun pushd "${rootfsDir}/"
   ## Skipping tar -v: too noisy
