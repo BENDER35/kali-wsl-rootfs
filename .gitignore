@@ -1,2 +1,5 @@
-# Build outputs
+# Build output
 output/
+
+## macOS
+.DS_Store
