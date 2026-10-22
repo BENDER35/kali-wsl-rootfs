@@ -727,7 +727,7 @@ PACKAGES="${_pkgs[*]}"
 unset _pkgs
 
 ## Filename structure for final file
-OUT_FILENAME="kali-linux-${VERSION,,}-${PROJECT,,}-${PLATFORM,,}-${ARCH,,}.wsl"
+OUT_FILENAME="kali-linux-${VERSION}-${PROJECT,,}-${PLATFORM,,}-${ARCH,,}.wsl"    # Allowing ${VERSION,,} to be uppercase for weekly image builds
 
 ## Validate options against the supported lists
 ## Method #1
