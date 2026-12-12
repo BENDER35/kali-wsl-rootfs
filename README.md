@@ -357,3 +357,20 @@ $env:GH_TOKEN = "tu-token-de-github"
 ```
 
 Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`build-in-container.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/kali-wsl-rootfs.cmd` / `windows/kali-wsl-rootfs.ps1` | `powershell -ExecutionPolicy Bypass -File windows\kali-wsl-rootfs.ps1 --list` · `windows\kali-wsl-rootfs.cmd` |
+| Android (APK) | `android/kali-wsl-rootfs.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/kali-wsl-rootfs.sh` | `bash termux/kali-wsl-rootfs.sh --install` · `bash termux/kali-wsl-rootfs.sh --list` · `bash termux/kali-wsl-rootfs.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/kali-wsl-rootfs · GitLab: https://gitlab.com/BENDER_5000/kali-wsl-rootfs
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
